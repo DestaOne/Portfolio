@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Desta | Portfolio",
-  description: "Portfolio, Linux terminal style.",
+  title: "Desta | Web Developer",
+  description: "Portfolio",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
