@@ -21,21 +21,27 @@
   box-shadow: 1px 1px 0 #000;
 }
 
-/* ───────── theme switch: one diagonal slash ───────── */
+/* ───────── theme switch: five rising pillars ───────── */
 
-.slash {
+.pillars {
   position: fixed;
-  top: 50%;
-  left: 50%;
+  inset: 0;
   z-index: 60;
-  width: 150vmax;
-  height: 8px;
-  pointer-events: none;
-  will-change: transform, opacity;
+  display: flex;
+  overflow: hidden;
 }
-.slash-dark {
-  background: #1b45b0;
+.pillars i {
+  flex: 1;
+  height: 100%;
+  margin-right: -1px; /* hide hairline seams */
+  transform: translateY(101%);
+  will-change: transform;
 }
-.slash-light {
-  background: #ffe500;
+.pillars-dark i {
+  background: #010205;
+  border-block: 6px solid #1b45b0;
+}
+.pillars-light i {
+  background: #f4f0e6;
+  border-block: 6px solid #000;
 }

@@ -10,34 +10,42 @@ function subscribe(cb: () => void) {
   return () => mo.disconnect();
 }
 
-/**
- * A single diagonal slash across the middle of the screen; the theme switches behind it.
- * Only transform and opacity are animated on one element, so it stays cheap.
- */
-function slash(toDark: boolean, apply: () => void) {
-  const el = document.createElement("div");
-  el.className = `slash ${toDark ? "slash-dark" : "slash-light"}`;
-  el.setAttribute("aria-hidden", "true");
-  document.body.append(el);
+const PILLARS = 5;
+const STAGGER = 80; // ms between the centre pillar and each step outwards
+const SLIDE = 300; // ms for one pillar to travel
 
-  const at = (x: number, y: number) => `translate(-50%, -50%) rotate(-28deg) scale(${x}, ${y})`;
-  // 1. the cut: a thin line shoots across
-  const cut = el.animate([{ transform: at(0, 1) }, { transform: at(1, 1) }], {
-    duration: 160,
-    easing: "cubic-bezier(0.7, 0, 0.3, 1)",
-    fill: "forwards",
-  });
-  cut.onfinish = () => {
-    apply();
-    // 2. the cut opens a little and fades away
-    el.animate(
-      [
-        { transform: at(1, 1), opacity: 1 },
-        { transform: at(1, 9), opacity: 0 },
-      ],
-      { duration: 260, easing: "ease-out", fill: "forwards" },
-    ).onfinish = () => el.remove();
-  };
+/**
+ * Five pillars rise from the bottom (centre first, then its neighbours), the theme
+ * switches while the screen is covered, then they carry on up and out the top.
+ * Only `transform` is animated, so it stays cheap.
+ */
+function pillars(toDark: boolean, apply: () => void) {
+  const wrap = document.createElement("div");
+  wrap.className = `pillars ${toDark ? "pillars-dark" : "pillars-light"}`;
+  wrap.setAttribute("aria-hidden", "true");
+  const bars = Array.from({ length: PILLARS }, () => document.createElement("i"));
+  wrap.append(...bars);
+  document.body.append(wrap);
+
+  const move = (from: string, to: string) =>
+    Promise.all(
+      bars.map(
+        (bar, i) =>
+          bar.animate([{ transform: `translateY(${from})` }, { transform: `translateY(${to})` }], {
+            duration: SLIDE,
+            delay: Math.abs(i - (PILLARS - 1) / 2) * STAGGER,
+            easing: "cubic-bezier(0.65, 0, 0.35, 1)",
+            fill: "both",
+          }).finished,
+      ),
+    );
+
+  move("101%", "0%")
+    .then(() => {
+      apply();
+      return move("0%", "-101%");
+    })
+    .finally(() => wrap.remove());
 }
 
 /** Fixed top-right light/dark switch. The saved choice is applied before paint by a script in layout.tsx. */
@@ -57,8 +65,9 @@ export default function ThemeToggle() {
       } catch {}
     };
 
+    if (document.querySelector(".pillars")) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) apply();
-    else slash(next, apply);
+    else pillars(next, apply);
   };
 
   return (
