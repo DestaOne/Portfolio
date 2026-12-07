@@ -10,30 +10,34 @@ function subscribe(cb: () => void) {
   return () => mo.disconnect();
 }
 
-const FRAMES = 12;
-const TRAVEL = 0.65; // share of the whole transition that one pillar spends sliding
-
 /**
- * clip-path keyframes made of a few tall pillars. They slide into place one after
- * another, alternating between coming from the left and from the right.
+ * A single diagonal slash across the middle of the screen; the theme switches behind it.
+ * Only transform and opacity are animated on one element, so it stays cheap.
  */
-function pillarFrames() {
-  const count = innerWidth < 640 ? 4 : 6;
-  const width = Math.ceil(innerWidth / count);
+function slash(toDark: boolean, apply: () => void) {
+  const el = document.createElement("div");
+  el.className = `slash ${toDark ? "slash-dark" : "slash-light"}`;
+  el.setAttribute("aria-hidden", "true");
+  document.body.append(el);
 
-  return Array.from({ length: FRAMES + 1 }, (_, f) => {
-    const t = f / FRAMES;
-    const d = Array.from({ length: count }, (_, i) => {
-      const delay = (i / (count - 1)) * (1 - TRAVEL);
-      const k = Math.min(1, Math.max(0, (t - delay) / TRAVEL));
-      const eased = 1 - (1 - k) ** 3;
-      const home = i * width;
-      const start = i % 2 === 0 ? -width - 1 : innerWidth; // off screen: left or right
-      const x = start + (home - start) * eased;
-      return `M${x.toFixed(1)} 0h${width + 1}v${innerHeight}h${-(width + 1)}z`;
-    });
-    return `path("${d.join("")}")`;
+  const at = (x: number, y: number) => `translate(-50%, -50%) rotate(-28deg) scale(${x}, ${y})`;
+  // 1. the cut: a thin line shoots across
+  const cut = el.animate([{ transform: at(0, 1) }, { transform: at(1, 1) }], {
+    duration: 160,
+    easing: "cubic-bezier(0.7, 0, 0.3, 1)",
+    fill: "forwards",
   });
+  cut.onfinish = () => {
+    apply();
+    // 2. the cut opens a little and fades away
+    el.animate(
+      [
+        { transform: at(1, 1), opacity: 1 },
+        { transform: at(1, 9), opacity: 0 },
+      ],
+      { duration: 260, easing: "ease-out", fill: "forwards" },
+    ).onfinish = () => el.remove();
+  };
 }
 
 /** Fixed top-right light/dark switch. The saved choice is applied before paint by a script in layout.tsx. */
@@ -53,22 +57,8 @@ export default function ThemeToggle() {
       } catch {}
     };
 
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!document.startViewTransition || reduce) {
-      apply();
-      return;
-    }
-
-    // the new theme slides in as pillars from both sides
-    const frames = pillarFrames();
-
-    const t = document.startViewTransition(apply);
-    t.ready.then(() => {
-      root().animate(
-        { clipPath: frames },
-        { duration: 700, easing: "linear", fill: "forwards", pseudoElement: "::view-transition-new(root)" },
-      );
-    });
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) apply();
+    else slash(next, apply);
   };
 
   return (

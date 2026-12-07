@@ -21,16 +21,21 @@
   box-shadow: 1px 1px 0 #000;
 }
 
-/* ───────── theme switch: circular reveal (View Transitions) ───────── */
+/* ───────── theme switch: one diagonal slash ───────── */
 
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
+.slash {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 60;
+  width: 150vmax;
+  height: 8px;
+  pointer-events: none;
+  will-change: transform, opacity;
 }
-::view-transition-old(root) {
-  z-index: 1;
+.slash-dark {
+  background: #1b45b0;
 }
-::view-transition-new(root) {
-  z-index: 2;
+.slash-light {
+  background: #ffe500;
 }
