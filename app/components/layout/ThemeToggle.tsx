@@ -10,6 +10,34 @@ function subscribe(cb: () => void) {
   return () => mo.disconnect();
 }
 
+const CELL = 96; // two squares of the 48px background grid
+const FRAMES = 30;
+const GROW = 0.35; // share of the whole transition that one square takes to fill in
+
+/**
+ * clip-path keyframes made of one rectangle per grid square. Each square grows from
+ * its centre, later the further it is from (x, y).
+ */
+function squareFrames(x: number, y: number) {
+  const top = -(window.scrollY % CELL); // line the squares up with the page grid
+  const cells: { cx: number; cy: number }[] = [];
+  for (let cy = top + CELL / 2; cy < innerHeight + CELL / 2; cy += CELL) {
+    for (let cx = CELL / 2; cx < innerWidth + CELL / 2; cx += CELL) cells.push({ cx, cy });
+  }
+  const far = Math.max(...cells.map((c) => Math.hypot(c.cx - x, c.cy - y)));
+
+  return Array.from({ length: FRAMES + 1 }, (_, f) => {
+    const t = f / FRAMES;
+    const d = cells.map(({ cx, cy }) => {
+      const delay = (Math.hypot(cx - x, cy - y) / far) * (1 - GROW);
+      const k = Math.min(1, Math.max(0, (t - delay) / GROW));
+      const size = k * (CELL + 1); // +1 hides hairline seams
+      return `M${(cx - size / 2).toFixed(1)} ${(cy - size / 2).toFixed(1)}h${size.toFixed(1)}v${size.toFixed(1)}h${(-size).toFixed(1)}z`;
+    });
+    return `path("${d.join("")}")`;
+  });
+}
+
 /** Fixed top-right light/dark switch. The saved choice is applied before paint by a script in layout.tsx. */
 export default function ThemeToggle() {
   const dark = useSyncExternalStore(
@@ -33,17 +61,15 @@ export default function ThemeToggle() {
       return;
     }
 
-    // the new theme spreads out as a circle from the button
+    // the new theme appears square by square, in a wave starting at the button
     const r = e.currentTarget.getBoundingClientRect();
-    const x = r.left + r.width / 2;
-    const y = r.top + r.height / 2;
-    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    const frames = squareFrames(r.left + r.width / 2, r.top + r.height / 2);
 
     const t = document.startViewTransition(apply);
     t.ready.then(() => {
       root().animate(
-        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-        { duration: 750, easing: "cubic-bezier(0.65, 0, 0.35, 1)", pseudoElement: "::view-transition-new(root)" },
+        { clipPath: frames },
+        { duration: 900, easing: "linear", fill: "forwards", pseudoElement: "::view-transition-new(root)" },
       );
     });
   };

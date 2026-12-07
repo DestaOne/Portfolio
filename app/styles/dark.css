@@ -19,8 +19,8 @@ html.dark {
 }
 .dark .grid-bg {
   background-image:
-    linear-gradient(rgba(50, 90, 180, 0.09) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(50, 90, 180, 0.09) 1px, transparent 1px);
+    linear-gradient(rgba(70, 115, 220, 0.24) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(70, 115, 220, 0.24) 2px, transparent 2px);
 }
 
 /* neon blobs behind the glass */

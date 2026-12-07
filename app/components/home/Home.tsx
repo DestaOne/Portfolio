@@ -1,5 +1,6 @@
 import { BUTTONS, DESCRIPTION, HEADLINE, NAME_CARD } from "../../content/home";
 import Hand from "./Hand";
+import ScrollButton from "./ScrollButton";
 
 export default function Home() {
   return (
@@ -39,22 +40,22 @@ export default function Home() {
             <span className="text-[#3d5afe]">®</span>
           </p>
         </div>
-        <a
+        <ScrollButton
           href="#work"
           className="btn stick -rotate-3 bg-black text-center text-white lg:-ml-14 lg:mt-2"
           style={{ ["--from" as string]: "-7.5rem", animationDelay: "0.6s" }}
         >
           <Hand left="62%" delay="0.6s" />
           {BUTTONS.work}
-        </a>
-        <a
+        </ScrollButton>
+        <ScrollButton
           href="#contact"
           className="btn glass-btn stick rotate-2 text-center lg:ml-10 lg:mt-4"
           style={{ ["--from" as string]: "-13rem", animationDelay: "1s" }}
         >
           <Hand left="28%" delay="1s" />
           {BUTTONS.contact}
-        </a>
+        </ScrollButton>
       </div>
     </main>
   );
