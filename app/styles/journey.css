@@ -1,0 +1,158 @@
+/* ───────── "Journey" heading: glide right, then left (smooth, cartoony) ───────── */
+
+.jt-wrap {
+  position: relative;
+  display: inline-block;
+}
+.jt-word {
+  display: inline-block;
+  margin: 0;
+  transform-origin: 50% 100%;
+}
+.jt-run .jt-word {
+  animation: jt-sway 1.6s both;
+  will-change: transform;
+}
+@keyframes jt-sway {
+  0% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
+  }
+  /* wind-up: lean back to the left */
+  12% {
+    transform: translateX(-1rem) scale(0.95, 1.05) skewX(6deg);
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+  /* glide right, stretched */
+  34% {
+    transform: translateX(min(9vw, 7rem)) scale(1.1, 0.93) skewX(-12deg);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.4, 1);
+  }
+  /* settle at the right with a small bounce */
+  46% {
+    transform: translateX(min(8vw, 6.2rem)) scale(0.96, 1.05) skewX(4deg);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.4, 1);
+  }
+  54% {
+    transform: translateX(min(8.3vw, 6.4rem)) scale(1, 1) skewX(0);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1);
+  }
+  /* wind-up for the way back */
+  62% {
+    transform: translateX(min(9vw, 7rem)) scale(0.96, 1.04) skewX(5deg);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
+  }
+  /* glide left, overshooting home */
+  82% {
+    transform: translateX(-1.6rem) scale(1.08, 0.94) skewX(10deg);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
+  }
+  92% {
+    transform: translateX(0.4rem) scale(0.98, 1.03) skewX(-3deg);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jt-run .jt-word {
+    animation: none;
+  }
+}
+
+/* ───────── timeline: the node climbs and "pulls up" its card ───────── */
+
+.tl-node {
+  z-index: 2;
+}
+.tl-content {
+  transform-origin: 0% 100%;
+}
+
+/* before it is seen: node beside the bottom of the card, card hidden */
+.tl-wait .tl-node {
+  transform: translateY(var(--travel, 0px));
+}
+.tl-wait .tl-content {
+  clip-path: inset(100% -2rem -2rem -2rem);
+}
+
+.tl-run .tl-node {
+  animation: tl-climb 1.3s var(--delay) both;
+}
+.tl-run .tl-content {
+  animation: tl-reveal 1.3s var(--delay) both;
+}
+
+/* both animations share their timing so the card's edge follows the node */
+@keyframes tl-climb {
+  0% {
+    transform: translateY(var(--travel));
+    animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
+  }
+  /* squat before jumping */
+  14% {
+    transform: translateY(var(--travel)) scale(1.4, 0.65);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.6);
+  }
+  /* climbing, stretched */
+  42% {
+    transform: translateY(calc(var(--travel) * 0.5)) scale(0.75, 1.45);
+    animation-timing-function: cubic-bezier(0.2, 0.4, 0.4, 1);
+  }
+  /* bump the top, overshooting */
+  70% {
+    transform: translateY(-9px) scale(1.3, 0.75) rotate(-8deg);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
+  }
+  84% {
+    transform: translateY(3px) scale(0.92, 1.1) rotate(4deg);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes tl-reveal {
+  0% {
+    clip-path: inset(100% -2rem -2rem -2rem);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
+  }
+  14% {
+    clip-path: inset(var(--h) -2rem -2rem -2rem);
+    transform: none;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.6);
+  }
+  42% {
+    clip-path: inset(calc(var(--h) * 0.5) -2rem -2rem -2rem);
+    transform: scale(0.98, 1.02);
+    animation-timing-function: cubic-bezier(0.2, 0.4, 0.4, 1);
+  }
+  70% {
+    clip-path: inset(-2rem -2rem -2rem -2rem);
+    transform: scale(1.02, 1.04);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
+  }
+  84% {
+    clip-path: inset(-2rem -2rem -2rem -2rem);
+    transform: scale(1.01, 0.97);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
+  }
+  100% {
+    clip-path: inset(-2rem -2rem -2rem -2rem);
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tl-wait .tl-node,
+  .tl-run .tl-node,
+  .tl-wait .tl-content,
+  .tl-run .tl-content {
+    transform: none;
+    clip-path: none;
+    animation: none;
+  }
+}

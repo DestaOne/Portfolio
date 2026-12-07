@@ -1,0 +1,49 @@
+/* Tampilan ponsel: lebih lega, lebih tenang. */
+
+@media (max-width: 639px) {
+  /* thinner borders and shorter shadows */
+  .brut {
+    border-width: 3px;
+    box-shadow: 6px 6px 0 #000;
+  }
+  .brut-sm {
+    border-width: 2px;
+    box-shadow: 3px 3px 0 #000;
+  }
+
+  /* calmer background: only a few small, still shapes and a wider grid */
+  .grid-bg {
+    background-size: 64px 64px;
+    opacity: 0.6;
+  }
+  .blob {
+    animation: none;
+    will-change: auto;
+    border-width: 3px;
+    scale: 0.7;
+  }
+  .blob-b,
+  .blob-c,
+  .blob-e {
+    display: none;
+  }
+
+  /* everything straight and centred */
+  .stick,
+  .stick-card,
+  .skill-card,
+  .info-slot {
+    rotate: none;
+  }
+  .info-slot {
+    align-self: stretch;
+    margin-inline: 0.6rem;
+  }
+
+  .theme-toggle {
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+}

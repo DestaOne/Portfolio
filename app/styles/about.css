@@ -1,0 +1,145 @@
+/* ───────── "About" heading: letters fly apart, then spring back together ───────── */
+
+.at-word {
+  display: inline-block;
+  margin: 0;
+}
+.at-letter {
+  display: inline-block;
+  transform-origin: 50% 70%;
+}
+.at-run .at-letter {
+  animation: at-scatter 1.7s both;
+  animation-delay: var(--d);
+}
+@keyframes at-scatter {
+  0% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
+  }
+  /* squash down, ready to pop */
+  12% {
+    transform: scale(1.12, 0.8);
+    animation-timing-function: cubic-bezier(0.1, 0.7, 0.25, 1);
+  }
+  /* pop apart */
+  34% {
+    transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(0.95, 1.12);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1);
+  }
+  /* float, slowly drifting */
+  58% {
+    transform: translate(calc(var(--tx) * 1.1), calc(var(--ty) * 0.9)) rotate(calc(var(--rot) * 1.25)) scale(1.04);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.5);
+  }
+  /* snap back, overshooting the home position */
+  76% {
+    transform: translate(calc(var(--tx) * -0.1), calc(var(--ty) * -0.14)) rotate(calc(var(--rot) * -0.15)) scale(0.94, 1.1);
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.35, 1);
+  }
+  /* squash on landing, then settle */
+  88% {
+    transform: translate(0, 0) rotate(calc(var(--rot) * 0.03)) scale(1.1, 0.88);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
+  }
+  95% {
+    transform: scale(0.98, 1.03);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .at-run .at-letter {
+    animation: none;
+  }
+}
+
+/* ───────── skills: stacked in the centre → front goes left, back goes right ───────── */
+
+@media (min-width: 768px) {
+  .sk-front,
+  .sk-back {
+    --dir: 1;
+  }
+  .sk-back {
+    --dir: -1;
+  }
+
+  /* resting pose: every card sits on top of the middle one */
+  .sk-pile .sk-front {
+    transform: translate(calc(100% + 2rem), 14px);
+  }
+  .sk-pile .sk-back {
+    transform: translate(calc(-100% - 2rem), -14px) scale(0.95);
+  }
+
+  .sk-out .sk-front,
+  .sk-out .sk-back {
+    animation: sk-slide 1.1s both;
+  }
+  .sk-out .sk-back {
+    animation-delay: 0.07s;
+  }
+  .sk-out .sk-mid {
+    animation: sk-bump 1.1s both;
+  }
+}
+
+@keyframes sk-slide {
+  0% {
+    transform: translate(calc(var(--dir) * (100% + 2rem)), calc(var(--dir) * 14px)) scale(calc(1 - (1 - var(--dir)) * 0.025));
+    animation-timing-function: cubic-bezier(0.3, 0, 0.4, 1);
+  }
+  /* peel up off the stack */
+  14% {
+    transform: translate(calc(var(--dir) * (100% + 2rem)), -12px) scale(1.04, 1.02);
+    animation-timing-function: cubic-bezier(0.25, 0.6, 0.35, 1);
+  }
+  /* slide out, overshooting the final spot */
+  55% {
+    transform: translate(calc(var(--dir) * 6%), 6px) scale(1.02, 0.97);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
+  }
+  76% {
+    transform: translate(calc(var(--dir) * -2%), -2px) scale(0.995, 1.01);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
+  }
+  100% {
+    transform: none;
+  }
+}
+/* the middle card squashes a little as its neighbours leave */
+@keyframes sk-bump {
+  0%,
+  10% {
+    transform: none;
+  }
+  30% {
+    transform: scale(0.97, 1.03);
+  }
+  52% {
+    transform: scale(1.03, 0.97);
+  }
+  72% {
+    transform: scale(0.995, 1.01);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-pile .skill-card,
+  .sk-out .skill-card {
+    transform: none;
+    animation: none;
+  }
+}
+
+/* promote only while animating */
+.at-run .at-letter {
+  will-change: transform, opacity;
+}

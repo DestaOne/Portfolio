@@ -1,0 +1,138 @@
+/* Dasar: latar, kaca, border brutal, tombol. */
+
+html,
+body {
+  margin: 0;
+}
+body {
+  min-height: 100%;
+}
+body {
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+::selection {
+  background: #000;
+  color: #ffe500;
+}
+
+/* background */
+.grid-bg {
+  background-image:
+    linear-gradient(#0000001a 2px, transparent 2px),
+    linear-gradient(90deg, #0000001a 2px, transparent 2px);
+  background-size: 48px 48px;
+}
+.blob {
+  position: absolute;
+  border: 4px solid #000;
+  animation: drift 14s ease-in-out infinite alternate;
+  will-change: transform;
+  contain: layout style;
+}
+.blob-a {
+  width: 34vmax;
+  height: 34vmax;
+  left: -8vmax;
+  top: 6vmax;
+  border-radius: 50%;
+  background: #ff4fa3;
+}
+.blob-b {
+  width: 26vmax;
+  height: 26vmax;
+  right: -6vmax;
+  top: 28vmax;
+  background: #3d5afe;
+  animation-delay: -5s;
+}
+.blob-c {
+  width: 18vmax;
+  height: 18vmax;
+  left: 38%;
+  top: -6vmax;
+  background: #ffe500;
+  border-radius: 50%;
+  animation-delay: -9s;
+}
+.blob-d {
+  width: 28vmax;
+  height: 28vmax;
+  right: -8vmax;
+  top: 125vh;
+  border-radius: 50%;
+  background: #b6ff3b;
+  animation-delay: -3s;
+}
+.blob-e {
+  width: 22vmax;
+  height: 22vmax;
+  left: -6vmax;
+  top: 230vh;
+  background: #ffe500;
+  animation-delay: -7s;
+}
+.blob-f {
+  width: 30vmax;
+  height: 30vmax;
+  right: -10vmax;
+  top: 340vh;
+  border-radius: 50%;
+  background: #ff4fa3;
+  animation-delay: -4s;
+}
+@keyframes drift {
+  to {
+    transform: translate(3vmax, 4vmax) rotate(12deg);
+  }
+}
+
+/* glassmorphism */
+.glass {
+  background: rgba(255, 255, 255, 0.35);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+}
+
+/* brutalism: thick border + hard offset shadow */
+.brut {
+  border: 4px solid #000;
+  box-shadow: 10px 10px 0 #000;
+}
+.brut-sm {
+  border: 3px solid #000;
+  box-shadow: 4px 4px 0 #000;
+}
+
+.mark {
+  display: inline-block;
+  padding: 0 0.12em;
+  border: 4px solid #000;
+  box-shadow: 6px 6px 0 #000;
+  transform: rotate(-1.5deg);
+}
+
+.btn {
+  padding: 0.9rem 1.6rem;
+  border: 4px solid #000;
+  box-shadow: 6px 6px 0 #000;
+  font: 800 1rem var(--font-geist-mono), monospace;
+  text-transform: uppercase;
+  transition:
+    transform 0.1s,
+    box-shadow 0.1s;
+}
+.btn:hover {
+  transform: translate(6px, 6px);
+  box-shadow: 0 0 0 #000;
+}
+.glass-btn {
+  background: rgba(255, 255, 255, 0.45);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blob {
+    animation: none;
+  }
+}

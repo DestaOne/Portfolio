@@ -1,0 +1,121 @@
+/* Semua warna mode gelap ada di file ini. */
+
+/* ───────── dark mode: dense glassmorphism + neon blue ───────── */
+
+html.dark {
+  color-scheme: dark;
+  background: #010205;
+}
+.dark .page {
+  background:
+    radial-gradient(60% 40% at 15% 10%, rgba(14, 40, 110, 0.32), transparent 70%),
+    radial-gradient(50% 40% at 90% 45%, rgba(10, 30, 90, 0.28), transparent 70%),
+    #010205;
+  color: #c9d6ee;
+}
+.dark ::selection {
+  background: #1d3f99;
+  color: #fff;
+}
+.dark .grid-bg {
+  background-image:
+    linear-gradient(rgba(50, 90, 180, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(50, 90, 180, 0.09) 1px, transparent 1px);
+}
+
+/* neon blobs behind the glass */
+.dark .blob {
+  border-color: rgba(50, 90, 180, 0.45);
+  box-shadow: 0 0 40px rgba(15, 45, 130, 0.35);
+}
+.dark .blob-a { background: linear-gradient(135deg, #06143d, #102a66); }
+.dark .blob-b { background: linear-gradient(135deg, #0b1f55, #050d29); }
+.dark .blob-c { background: linear-gradient(135deg, #142a70, #070f30); }
+.dark .blob-d { background: linear-gradient(135deg, #081a4a, #12307a); }
+.dark .blob-e { background: linear-gradient(135deg, #0d1c4d, #03081c); }
+.dark .blob-f { background: linear-gradient(135deg, #102a66, #06143d); }
+
+/* glass: darker, more blur, bright neon rim */
+.dark .glass {
+  background: linear-gradient(145deg, rgba(14, 28, 66, 0.55), rgba(2, 5, 14, 0.68)) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  backdrop-filter: blur(24px) saturate(170%);
+}
+.dark .brut {
+  border-color: #1e3a7a;
+  box-shadow:
+    0 10px 34px rgba(0, 0, 0, 0.7),
+    0 0 20px rgba(24, 60, 160, 0.28),
+    inset 0 1px 0 rgba(120, 160, 255, 0.14);
+}
+.dark .brut-sm {
+  border-color: #24468f;
+  box-shadow: 0 0 10px rgba(24, 60, 160, 0.35);
+}
+.dark .bg-white {
+  background: rgba(20, 42, 96, 0.5);
+  color: #c9d6ee;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.dark .border-black {
+  border-color: #1e3a7a;
+  box-shadow: none;
+}
+.dark img {
+  filter: brightness(0.9);
+}
+
+/* headline marks → neon */
+.dark .mark {
+  border-color: #2c52a8;
+  box-shadow: 0 0 18px rgba(24, 60, 160, 0.5);
+}
+.dark .mark-1 {
+  background: #102a66;
+  color: #e4ecff;
+}
+.dark .mark-2 {
+  background: #1b45b0;
+  color: #fff;
+}
+
+/* buttons */
+.dark .btn {
+  border-color: #2c52a8;
+  box-shadow: 0 0 16px rgba(24, 60, 160, 0.5);
+}
+.dark .btn.bg-black {
+  background: linear-gradient(135deg, #0d2260, #1b45b0);
+  color: #fff;
+}
+.dark .btn:hover {
+  box-shadow: 0 0 26px rgba(40, 90, 210, 0.7);
+}
+.dark .glass-btn {
+  background: rgba(12, 26, 64, 0.6);
+  color: #c9d6ee;
+}
+.dark .track-label {
+  background: #102a66 !important;
+  color: #e4ecff !important;
+}
+.dark .hand {
+  filter: drop-shadow(0 0 4px #1b45b0);
+}
+.dark .theme-toggle {
+  background: rgba(8, 18, 48, 0.8);
+  color: #7ea2ff;
+  box-shadow: 0 0 14px rgba(24, 60, 160, 0.55);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.dark .theme-toggle:hover {
+  box-shadow: 0 0 22px rgba(40, 90, 210, 0.8);
+}
+
+.dark .social:hover {
+  background: #1b45b0;
+  color: #fff;
+  box-shadow: 0 0 20px rgba(40, 90, 210, 0.7);
+}

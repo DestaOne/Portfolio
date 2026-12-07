@@ -1,0 +1,194 @@
+/* ───────── home: buttons peel out from behind the name card like stickers ───────── */
+
+.stick {
+  position: relative;
+  z-index: 0;
+  /* `backwards` so the hover transform still works once the animation is over */
+  animation: stick-on 1s both;
+  animation-fill-mode: backwards;
+}
+@keyframes stick-on {
+  0% {
+    transform: translateY(var(--from)) scale(0.3) rotate(-28deg);
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+  10% {
+    opacity: 1;
+  }
+  /* peel off and fly past the target */
+  44% {
+    transform: translateY(1.2rem) scale(1.2) rotate(7deg);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+  }
+  /* slap onto the page */
+  60% {
+    transform: translateY(0) scale(1.1, 0.88) rotate(-2deg);
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.35, 1);
+  }
+  78% {
+    transform: translateY(0) scale(0.98, 1.04) rotate(0.8deg);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* the hand rides along with the button, presses it down, then retreats */
+.hand {
+  position: absolute;
+  top: -3.6rem;
+  width: 2.6rem;
+  height: 3.9rem;
+  margin-left: -1.3rem;
+  pointer-events: none;
+  transform-origin: 50% 0;
+  animation: hand-press 1s both;
+}
+@keyframes hand-press {
+  0%,
+  40% {
+    transform: rotate(0);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.9, 0.6);
+  }
+  58% {
+    transform: translateY(0.6rem) rotate(-6deg) scale(1.08, 0.9);
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.35, 1);
+  }
+  72% {
+    transform: translateY(0.25rem) rotate(2deg) scale(1);
+    animation-timing-function: cubic-bezier(0.6, -0.4, 0.8, 0.4);
+  }
+  96% {
+    transform: translateY(-3.2rem) rotate(8deg) scale(0.7);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-3.4rem) scale(0.6);
+    opacity: 0;
+  }
+}
+
+/* the card gives a small bump each time a sticker leaves */
+.stick-card {
+  animation: card-bump 1.6s both;
+  animation-delay: 0.4s;
+  transform-origin: 50% 100%;
+}
+@keyframes card-bump {
+  0%,
+  100% {
+    transform: none;
+  }
+  12% {
+    transform: scale(1.04, 0.95);
+  }
+  22% {
+    transform: scale(0.99, 1.02);
+  }
+  34%,
+  50% {
+    transform: none;
+  }
+  60% {
+    transform: scale(1.04, 0.95);
+  }
+  72% {
+    transform: scale(0.99, 1.02);
+  }
+  84% {
+    transform: none;
+  }
+}
+
+/* ───────── home: title card entrance ───────── */
+
+.hero-card {
+  animation: card-in 0.9s both;
+  transform-origin: 0% 100%;
+}
+@keyframes card-in {
+  0% {
+    transform: translateX(-5rem) rotate(-4deg) scale(0.88);
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+  55% {
+    transform: translateX(0.8rem) rotate(0.8deg) scale(1.02);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.3, 1);
+  }
+  78% {
+    transform: translateX(-0.2rem) rotate(-0.2deg) scale(0.995);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.3, 1);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* each headline line drops in, squashes, and settles */
+.hero-line {
+  display: block;
+  transform-origin: 0% 100%;
+  animation: line-drop 0.8s both;
+}
+@keyframes line-drop {
+  0% {
+    transform: translateY(-1.1em) scale(0.92, 1.18);
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5);
+  }
+  8% {
+    opacity: 1;
+  }
+  52% {
+    transform: translateY(0) scale(1.06, 0.86);
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.35, 1);
+  }
+  72% {
+    transform: translateY(-0.06em) scale(0.99, 1.03);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.3, 1);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+.hero-desc {
+  animation: desc-in 0.7s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+@keyframes desc-in {
+  from {
+    transform: translateY(1rem);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-card,
+  .hero-line,
+  .hero-desc {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stick,
+  .stick-card {
+    animation: none;
+  }
+  .hand {
+    display: none;
+  }
+}
+
+/* promote only while animating */
+.hero-card,
+.hero-line,
+.stick,
+.hand {
+  will-change: transform, opacity;
+}

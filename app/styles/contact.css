@@ -1,0 +1,37 @@
+/* ───────── contact: social icon buttons ───────── */
+
+.social {
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s,
+    background-color 0.12s;
+}
+.social:hover {
+  transform: translate(4px, 4px) rotate(-4deg);
+  box-shadow: 0 0 0 #000;
+  background: #ffe500;
+  color: #000;
+}
+
+/* light pop-up for the contact card */
+.pop-wait {
+  opacity: 0;
+}
+.pop-in {
+  /* `backwards`: no transform is left behind once it has finished */
+  animation: pop-in 0.55s cubic-bezier(0.3, 1.4, 0.5, 1) backwards;
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem) scale(0.95);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pop-wait {
+    opacity: 1;
+  }
+  .pop-in {
+    animation: none;
+  }
+}
