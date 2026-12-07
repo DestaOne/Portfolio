@@ -10,29 +10,27 @@ function subscribe(cb: () => void) {
   return () => mo.disconnect();
 }
 
-const CELL = 96; // two squares of the 48px background grid
-const FRAMES = 30;
-const GROW = 0.35; // share of the whole transition that one square takes to fill in
+const FRAMES = 12;
+const TRAVEL = 0.65; // share of the whole transition that one pillar spends sliding
 
 /**
- * clip-path keyframes made of one rectangle per grid square. Each square grows from
- * its centre, later the further it is from (x, y).
+ * clip-path keyframes made of a few tall pillars. They slide into place one after
+ * another, alternating between coming from the left and from the right.
  */
-function squareFrames(x: number, y: number) {
-  const top = -(window.scrollY % CELL); // line the squares up with the page grid
-  const cells: { cx: number; cy: number }[] = [];
-  for (let cy = top + CELL / 2; cy < innerHeight + CELL / 2; cy += CELL) {
-    for (let cx = CELL / 2; cx < innerWidth + CELL / 2; cx += CELL) cells.push({ cx, cy });
-  }
-  const far = Math.max(...cells.map((c) => Math.hypot(c.cx - x, c.cy - y)));
+function pillarFrames() {
+  const count = innerWidth < 640 ? 4 : 6;
+  const width = Math.ceil(innerWidth / count);
 
   return Array.from({ length: FRAMES + 1 }, (_, f) => {
     const t = f / FRAMES;
-    const d = cells.map(({ cx, cy }) => {
-      const delay = (Math.hypot(cx - x, cy - y) / far) * (1 - GROW);
-      const k = Math.min(1, Math.max(0, (t - delay) / GROW));
-      const size = k * (CELL + 1); // +1 hides hairline seams
-      return `M${(cx - size / 2).toFixed(1)} ${(cy - size / 2).toFixed(1)}h${size.toFixed(1)}v${size.toFixed(1)}h${(-size).toFixed(1)}z`;
+    const d = Array.from({ length: count }, (_, i) => {
+      const delay = (i / (count - 1)) * (1 - TRAVEL);
+      const k = Math.min(1, Math.max(0, (t - delay) / TRAVEL));
+      const eased = 1 - (1 - k) ** 3;
+      const home = i * width;
+      const start = i % 2 === 0 ? -width - 1 : innerWidth; // off screen: left or right
+      const x = start + (home - start) * eased;
+      return `M${x.toFixed(1)} 0h${width + 1}v${innerHeight}h${-(width + 1)}z`;
     });
     return `path("${d.join("")}")`;
   });
@@ -46,7 +44,7 @@ export default function ThemeToggle() {
     () => false,
   );
 
-  const toggle = (e: React.MouseEvent<HTMLButtonElement>) => {
+  const toggle = () => {
     const next = !root().classList.contains("dark");
     const apply = () => {
       root().classList.toggle("dark", next);
@@ -61,15 +59,14 @@ export default function ThemeToggle() {
       return;
     }
 
-    // the new theme appears square by square, in a wave starting at the button
-    const r = e.currentTarget.getBoundingClientRect();
-    const frames = squareFrames(r.left + r.width / 2, r.top + r.height / 2);
+    // the new theme slides in as pillars from both sides
+    const frames = pillarFrames();
 
     const t = document.startViewTransition(apply);
     t.ready.then(() => {
       root().animate(
         { clipPath: frames },
-        { duration: 900, easing: "linear", fill: "forwards", pseudoElement: "::view-transition-new(root)" },
+        { duration: 700, easing: "linear", fill: "forwards", pseudoElement: "::view-transition-new(root)" },
       );
     });
   };

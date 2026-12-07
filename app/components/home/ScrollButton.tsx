@@ -31,7 +31,6 @@ export default function ScrollButton({ href, onClick, ...props }: React.Componen
     const duration = Math.min(1300, 700 + Math.abs(to - from) * 0.12);
 
     let frame = 0;
-    let timer: ReturnType<typeof setTimeout> | undefined;
     // the visitor scrolling by hand takes over
     const stop = () => {
       clearTimeout(timer);
@@ -59,7 +58,7 @@ export default function ScrollButton({ href, onClick, ...props }: React.Componen
       );
     };
     // let the squash be seen before leaving
-    timer = setTimeout(() => (frame = requestAnimationFrame(step)), 180);
+    const timer = setTimeout(() => (frame = requestAnimationFrame(step)), 180);
   };
 
   return <a href={href} onClick={go} {...props} />;
